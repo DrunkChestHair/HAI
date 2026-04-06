@@ -1,0 +1,45 @@
+    Moduł Percepcji Głosowej (Speech-to-Text)
+    Nasłuchiwanie ciągłe/aktywacyjne: System powinien oferować tryb wykrywania frazy wywoławczej (Wake Word) lub aktywację przyciskiem w interfejsie Unity.
+
+
+Transkrypcja mowy (STT): Automatyczna konwersja sygnału audio z mikrofonu na format tekstowy przy użyciu lokalnego modelu (np. Whisper), działająca bez opóźnień utrudniających interakcję.
+
+Wsparcie języka polskiego: Rozpoznawanie mowy w języku polskim z uwzględnieniem specyficznych znaków diakrytycznych.
+
+
+    Analiza Intencji i Przetwarzanie Języka (NLU)
+    Wyłapywanie słów kluczowych i intencji: Analiza tekstu w celu zidentyfikowania poleceń (np. "zapisz", "usuń", "pokaż").
+
+
+Ekstrakcja danych z wypowiedzi: Rozpoznawanie, która część zdania jest poleceniem, a która treścią (np. w zdaniu "Zanotuj, że muszę kupić chleb", system wyodrębnia frazę "kupić chleb" jako treść notatki).
+
+Odporność na błędy: System powinien radzić sobie z różnymi formami gramatycznymi (np. "zrób notatkę" vs "zanotuj").
+
+
+    Moduł Zarządzania Notatnikiem (Logic Layer)
+    Tworzenie notatek (CRUD): Możliwość dodawania nowych wpisów tekstowych za pomocą głosu.
+
+
+Odczyt i przeglądanie: Wyświetlanie zapisanych notatek w interfejsie graficznym Unity lub odczytywanie ich przez asystenta.
+
+Zarządzanie pamięcią: Możliwość usuwania lub modyfikowania istniejących notatek.
+
+Trwałość danych: Zapisywanie notatek do lokalnego pliku (np. JSON lub TXT), aby dane nie znikały po zamknięciu aplikacji.
+
+
+    Interakcja i Informacja Zwrotna
+    Komunikacja wizualna: Wyświetlanie transkrypcji mowy użytkownika oraz odpowiedzi asystenta w GUI.
+
+
+Synteza mowy (TTS): Głosowe potwierdzanie wykonania akcji (np. "Gotowe, zapisałem notatkę o zakupach").
+
+
+
+Funkcja		Narzędzie	Licencja	Miejsce działania
+Silnik		Unity		Free (Personal)	Komputer lokalny
+Logika		C#		Open Source	Unity
+Zarządzanie AI	Ollama		MIT		Docker
+Model LLM	Llama 3.2 3B	Llama 3 (Free)	Docker (GPU)
+Słuch (STT)	Whisper.unity	MIT		Unity (CPU/GPU)
+Głos (TTS)	Piper		MIT		Docker / Unity
+Komunikacja	REST API (JSON)	-		Sieć lokalna
